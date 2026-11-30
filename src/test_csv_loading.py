@@ -1,25 +1,17 @@
+
 import csv
 from pathlib import Path
 
-DATA_FOLDER = Path(__file__).resolve().parent.parent / "data"
+file_path = Path(__file__).resolve().parent.parent / "data" / "stock.csv"
 
-files = [
-    "branches.csv",
-    "distances.csv",
-    "sku_master.csv",
-    "branch_sku_limits.csv",
-    "stock.csv",
-    "sales.csv",
-    "reorders.csv"
-]
+with open(file_path, "r", newline="", encoding="utf-8-sig") as file:
+    reader = csv.DictReader(file)
 
-for filename in files:
-    filepath = DATA_FOLDER / filename
+    print("DETECTED HEADERS:")
+    print(repr(reader.fieldnames))
 
-    with open(filepath, "r", newline="") as file:
-        reader = csv.DictReader(file)
-        rows = list(reader)
+    print("\nFIRST ROW:")
+    print(next(reader, None))
 
-    print(f"{filename}: {len(rows)} records loaded successfully")
-
-print("\nAll CSV files tested!")
+    print("\nFILE LOCATION:")
+    print(file_path)

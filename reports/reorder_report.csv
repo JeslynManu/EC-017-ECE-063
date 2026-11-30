@@ -1,0 +1,7 @@
+branch_id,sku_code,reorder_quantity,status
+B03,IC001,20,NEW
+B02,C001,90,NEW
+B01,IC001,45,NEW
+B02,S001,25,NEW
+B04,IC001,45,NEW
+B06,R001,90,NEW
